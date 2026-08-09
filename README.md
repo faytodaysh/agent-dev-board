@@ -1,42 +1,42 @@
 # Project Timeline Board
 
-中文 | [English](README.en.md)
+English | [中文](README.zh-CN.md)
 
-一个项目级 Codex Skill：从项目内的可信文档、代码结构与测试证据维护 JSON 时间线，并生成极简、可展开的本地 HTML 看板。
+A project-scoped Codex Skill that maintains an evidence-backed JSON timeline from trusted project documents, source structure, and tests, then generates a minimal, expandable local HTML board.
 
-它用于快速回答三个问题：
+It answers three questions at a glance:
 
-- 已经完成了什么？
-- 当前采用哪个版本、正在推进什么？
-- 开发过程中产生了哪些尚未承诺的新需求？
+- What has been completed?
+- Which version is currently adopted, and what is in progress?
+- Which ideas appeared during development but have not been committed?
 
-页面适合快速扫读；摘要、证据与日期按需展开。界面支持中文和英文，并提供仅保存在浏览器 `localStorage` 中的临时灵感输入。
+The page is designed for quick scanning, with summaries, evidence, and dates available on demand. Its interface supports Chinese and English and includes a temporary inspiration input stored only in browser `localStorage`.
 
 ## Demo
 
-![Project Timeline Board Demo](assets/demo.jpg)
+![Project Timeline Board Demo](assets/demo-en.jpg)
 
-- [示例 JSON](examples/project-board.json)
-- [示例 HTML](examples/project-board.html)（下载后可直接打开）
-- [English Demo](examples/project-board.en.html)
+- [Example JSON](examples/project-board.en.json)
+- [Example HTML](examples/project-board.en.html) — download and open it directly
+- [中文 Demo](examples/project-board.html)
 
-## 特点
+## Features
 
-- JSON 是唯一数据源，HTML 可重复生成
-- 只记录有项目证据支持的里程碑
-- 区分历史、当前版本、当前目标与真实回滚
-- 自动识别中文或英文项目内容
-- 可以在看板中新增或删除需求灵感，作为临时笔记
-- 输入、输出和证据严格限制在所属项目目录内
-- 拒绝指向项目外部的符号链接
-- 不需要数据库、服务、登录或网络请求
-- 内置生成器测试
+- JSON remains the single source of truth; HTML is reproducible
+- Milestones require evidence from the project
+- History, current version, current goal, and real rollbacks stay distinct
+- Chinese or English project content is detected automatically
+- Capture requirement ideas temporarily: add or delete them on the board as temporary notes
+- Inputs, outputs, and evidence are confined to the owning project directory
+- Symlinks that resolve outside the project are rejected
+- No database, server, account, or network request is required
+- Generator tests are included
 
-## 安装
+## Installation
 
-需要 Codex 和 Node.js 18 或更高版本。
+Requires Codex and Node.js 18 or later.
 
-把 Skill 文件夹复制到目标项目根目录：
+Copy the Skill folder into the root of the target project:
 
 ```text
 your-project/
@@ -45,47 +45,47 @@ your-project/
         └── project-timeline-board/
 ```
 
-对应的源目录是：
+The source folder in this repository is:
 
 ```text
 .agents/skills/project-timeline-board/
 ```
 
-这是项目级 Skill。它从自身位置确定项目根目录，只能在该目录及其子目录中读取证据和生成看板，不会追踪父目录、兄弟项目或其他 Codex 任务。
+This is a project-scoped Skill. It derives the project root from its own location and can only read evidence or generate boards within that directory. It does not follow parent directories, sibling projects, or other Codex tasks.
 
-## 使用
+## Usage
 
-在 Codex 中打开目标项目，然后提出类似请求：
-
-```text
-使用 Project Timeline Board，根据当前项目的可信文档和代码结构生成项目时间线看板。
-```
-
-也可以明确指定输出位置：
+Open the target project in Codex and ask:
 
 ```text
-使用 Project Timeline Board 更新现有看板。JSON 和 HTML 输出到 .project-timeline/，不要读取项目外部内容。
+Use Project Timeline Board to generate a project timeline from trusted documents and source structure in this project.
 ```
 
-Skill 会：
+You can also specify the output location:
 
-1. 读取已有看板和项目内必要证据。
-2. 只保留能够确认的里程碑与状态。
-3. 写入 `project-board.json`。
-4. 使用自带生成器创建 `project-board.html`。
-5. 静态验证生成结果。
+```text
+Use Project Timeline Board to update the existing board. Write the JSON and HTML to .project-timeline/ and do not read anything outside this project.
+```
 
-它不是后台进程，也不会持续监听文件；需要在希望建立或更新看板时调用。
+The Skill will:
 
-## 临时记录需求灵感
+1. Read the existing board, if present, and the minimum necessary project evidence.
+2. Keep only milestones and states that can be verified.
+3. Write `project-board.json`.
+4. Generate `project-board.html` with the bundled generator.
+5. Run static validation on the result.
 
-打开生成的 HTML 后，可以直接在“灵感”区域输入新想法，按 Enter 或点击添加按钮保存，也可以随时删除。
+It is not a background process and does not continuously watch files. Invoke it whenever the board needs to be created or updated.
 
-这些内容只保存在当前浏览器中，并按看板页面隔离。它们不会写入 `project-board.json`，也不会自动成为已承诺的后续需求；适合在查看项目状态时快速记下一闪而过的想法。
+## Temporary inspiration notes
 
-## 手动生成 HTML
+Open the generated HTML and enter an idea in the Inspiration area. Press Enter or select Add to save it, and delete it whenever it is no longer useful.
 
-JSON 已准备好时，可以直接运行：
+Notes are stored only in the current browser and isolated by board pathname. They are never written to `project-board.json` or promoted automatically into committed later requirements.
+
+## Generate HTML manually
+
+When the JSON is ready, run:
 
 ```bash
 node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
@@ -93,9 +93,9 @@ node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
   .project-timeline/project-board.html
 ```
 
-输入和输出都必须位于项目根目录内、使用不同路径，且输出目录需要预先存在。
+Both paths must stay inside the project root, they must be different, and the output directory must already exist.
 
-最小 JSON 示例：
+Minimal JSON example:
 
 ```json
 {
@@ -118,29 +118,29 @@ node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
 }
 ```
 
-完整字段与状态约束见 [schema.md](.agents/skills/project-timeline-board/references/schema.md)。
+See [schema.md](.agents/skills/project-timeline-board/references/schema.md) for the complete field and state contract.
 
-## 安全边界
+## Safety boundary
 
-默认情况下，Skill 不会：
+By default, the Skill does not:
 
-- 读取 `.env`、凭据、数据库、备份或生产数据
-- 使用其他项目、其他任务或全局看板作为证据
-- 运行网络、服务、部署、数据库或清理命令
-- 将浏览器中的临时灵感写回 JSON
+- Read `.env` files, credentials, databases, backups, or production data
+- Use other projects, other tasks, or global boards as evidence
+- Run network, service, deployment, database, or cleanup commands
+- Write temporary browser inspiration notes back to JSON
 
-只有用户明确授权时才能扩大读取范围，但仍不能越过所属项目根目录。
+Explicit permission can expand the evidence read within the owning project, but it cannot move the Skill beyond that project root.
 
-## 测试
+## Tests
 
 ```bash
 node --test tests/project-board.test.mjs
 node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
 ```
 
-测试覆盖 JSON 校验、HTML 转义、语言识别、确定性生成、状态展示和项目目录边界。
+The tests cover JSON validation, HTML escaping, language detection, deterministic generation, status rendering, and project-boundary enforcement.
 
-## 项目结构
+## Project structure
 
 ```text
 .agents/skills/project-timeline-board/
