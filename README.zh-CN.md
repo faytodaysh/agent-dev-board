@@ -12,6 +12,14 @@
 
 页面适合快速扫读；摘要、证据与日期按需展开。界面支持中文和英文，并提供仅保存在浏览器 `localStorage` 中的临时灵感输入。
 
+## 开启方式
+
+在 Codex 中打开目标项目，然后提出：
+
+```text
+使用 $agent-dev-board，根据当前项目的可信文档和代码结构生成项目时间线看板。
+```
+
 ## Demo
 
 ![agent-dev-board Demo](assets/demo.jpg)
@@ -55,13 +63,7 @@ your-project/
 
 ## 使用
 
-在 Codex 中打开目标项目，然后提出类似请求：
-
-```text
-使用 $agent-dev-board，根据当前项目的可信文档和代码结构生成项目时间线看板。
-```
-
-也可以明确指定输出位置：
+更新看板时，也可以明确指定输出位置：
 
 ```text
 使用 $agent-dev-board 更新现有看板。JSON 和 HTML 输出到 .project-timeline/，不要读取项目外部内容。

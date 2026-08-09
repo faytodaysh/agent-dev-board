@@ -12,6 +12,14 @@ It answers three questions at a glance:
 
 The page is designed for quick scanning, with summaries, evidence, and dates available on demand. Its interface supports Chinese and English and includes a temporary inspiration input stored only in browser `localStorage`.
 
+## Quick start
+
+Open the target project in Codex and ask:
+
+```text
+Use $agent-dev-board to generate a project timeline board from trusted documents and source structure in this project.
+```
+
 ## Demo
 
 ![agent-dev-board Demo](assets/demo-en.jpg)
@@ -55,13 +63,7 @@ This is a project-scoped Skill. It derives the project root from its own locatio
 
 ## Usage
 
-Open the target project in Codex and ask:
-
-```text
-Use $agent-dev-board to generate a project timeline from trusted documents and source structure in this project.
-```
-
-You can also specify the output location:
+To update a board, you can also specify the output location:
 
 ```text
 Use $agent-dev-board to update the existing board. Write the JSON and HTML to .project-timeline/ and do not read anything outside this project.
