@@ -10,6 +10,8 @@ A local-first OpenAI Codex Skill that turns scattered project evidence into a cl
 
 Know what is done, what is current, and what is next—without searching old Codex tasks or letting the Skill leave the project directory.
 
+> **On demand, not in the background.** The Skill does not monitor the project continuously. Whenever you want to see the current board, ask Codex to generate or update it. Each request reads the project evidence available at that moment and produces a fresh local HTML page.
+
 It answers three questions at a glance:
 
 - What has been completed?
@@ -26,7 +28,7 @@ The page is designed for quick scanning, with summaries, evidence, and dates ava
 Install the agent-dev-board Skill from https://github.com/faytodaysh/agent-dev-board into this project's .agents/skills/ directory.
 ```
 
-2. Generate the board:
+2. Whenever you want to view the current state, ask Codex to generate the board:
 
 ```text
 Use $agent-dev-board to generate a project timeline board from trusted documents and source structure in this project.
@@ -43,6 +45,7 @@ Use $agent-dev-board to generate a project timeline board from trusted documents
 ## Features
 
 - JSON remains the single source of truth; HTML is reproducible
+- Generated on demand from the project state at request time; no background monitoring
 - Milestones require evidence from the project
 - History, current version, current goal, and real rollbacks stay distinct
 - Chinese or English project content is detected automatically
@@ -89,7 +92,7 @@ The Skill will:
 4. Generate `project-board.html` with the bundled generator.
 5. Run static validation on the result.
 
-It is not a background process and does not continuously watch files. Invoke it whenever the board needs to be created or updated.
+It is not a background process and does not continuously watch or refresh files. Ask Codex each time you want the board to reflect the latest project state.
 
 ### View the generated board
 

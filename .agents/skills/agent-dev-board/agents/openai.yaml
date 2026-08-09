@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Dev Board"
-  short_description: "从可信项目证据生成并维护极简时间线看板，清晰呈现当前版本与阶段状态"
+  short_description: "按需从可信项目证据生成极简时间线看板，不在后台持续运行"
   default_prompt: "使用 $agent-dev-board 为当前项目生成一份基于可信证据的极简时间线看板。"
