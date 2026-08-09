@@ -77,6 +77,16 @@ The Skill will:
 
 It is not a background process and does not continuously watch files. Invoke it whenever the board needs to be created or updated.
 
+### View the generated board
+
+After generation, the Skill reports the full local path to `project-board.html`. Select that path in Codex to open the board, or ask:
+
+```text
+Show me the generated HTML address and open the board.
+```
+
+The HTML is a local standalone file. Viewing it does not require a server, account, or network connection.
+
 ## Temporary inspiration notes
 
 Open the generated HTML and enter an idea in the Inspiration area. Press Enter or select Add to save it, and delete it whenever it is no longer useful.

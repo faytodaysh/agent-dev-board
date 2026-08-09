@@ -39,6 +39,7 @@ description: 为所属本地项目从可信文档与代码结构建立或增量�
 3. 在用户指定目录写入 `project-board.json`，校验节点 ID、枚举、引用和唯一角色。
 4. 使用显式路径运行：`node <skill>/scripts/generate-project-board.mjs <input.json> <output.html>`。
 5. 检查生成结果、状态标签、当前状态三项推导、后续需求和 HTML 转义；不要做网络或像素比较。
+6. 交付时报告可点击的 HTML 完整绝对路径；用户要求打开时，使用可用的本地浏览器打开该文件，不默认启动服务或联网。
 
 语言实现还必须验证 HTML `lang`、全部固定 UI 文案（路径、当前状态、后续需求、版本/阶段/状态、空值、四类状态、详情字段、摘要说明和灵感表单）随 `project.language` 切换；内部 `outcome`、`role` 枚举始终保持英文。
 
