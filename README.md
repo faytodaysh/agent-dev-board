@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="agent-dev-board logo" width="120">
+</p>
+
 # agent-dev-board
 
 English | [中文](README.zh-CN.md)
