@@ -1,4 +1,4 @@
-# Project Timeline Board
+# agent-dev-board
 
 [English](README.md) | 中文
 
@@ -14,7 +14,7 @@
 
 ## Demo
 
-![Project Timeline Board Demo](assets/demo.jpg)
+![agent-dev-board Demo](assets/demo.jpg)
 
 - [示例 JSON](examples/project-board.json)
 - [示例 HTML](examples/project-board.html)（下载后可直接打开）
@@ -42,13 +42,13 @@
 your-project/
 └── .agents/
     └── skills/
-        └── project-timeline-board/
+        └── agent-dev-board/
 ```
 
 对应的源目录是：
 
 ```text
-.agents/skills/project-timeline-board/
+.agents/skills/agent-dev-board/
 ```
 
 这是项目级 Skill。它从自身位置确定项目根目录，只能在该目录及其子目录中读取证据和生成看板，不会追踪父目录、兄弟项目或其他 Codex 任务。
@@ -58,13 +58,13 @@ your-project/
 在 Codex 中打开目标项目，然后提出类似请求：
 
 ```text
-使用 Project Timeline Board，根据当前项目的可信文档和代码结构生成项目时间线看板。
+使用 $agent-dev-board，根据当前项目的可信文档和代码结构生成项目时间线看板。
 ```
 
 也可以明确指定输出位置：
 
 ```text
-使用 Project Timeline Board 更新现有看板。JSON 和 HTML 输出到 .project-timeline/，不要读取项目外部内容。
+使用 $agent-dev-board 更新现有看板。JSON 和 HTML 输出到 .project-timeline/，不要读取项目外部内容。
 ```
 
 Skill 会：
@@ -88,7 +88,7 @@ Skill 会：
 JSON 已准备好时，可以直接运行：
 
 ```bash
-node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
+node .agents/skills/agent-dev-board/scripts/generate-project-board.mjs \
   .project-timeline/project-board.json \
   .project-timeline/project-board.html
 ```
@@ -118,7 +118,7 @@ node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
 }
 ```
 
-完整字段与状态约束见 [schema.md](.agents/skills/project-timeline-board/references/schema.md)。
+完整字段与状态约束见 [schema.md](.agents/skills/agent-dev-board/references/schema.md)。
 
 ## 安全边界
 
@@ -135,7 +135,7 @@ node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
 
 ```bash
 node --test tests/project-board.test.mjs
-node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
+node --check .agents/skills/agent-dev-board/scripts/generate-project-board.mjs
 ```
 
 测试覆盖 JSON 校验、HTML 转义、语言识别、确定性生成、状态展示和项目目录边界。
@@ -143,7 +143,7 @@ node --check .agents/skills/project-timeline-board/scripts/generate-project-boar
 ## 项目结构
 
 ```text
-.agents/skills/project-timeline-board/
+.agents/skills/agent-dev-board/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── references/schema.md

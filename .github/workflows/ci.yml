@@ -35,13 +35,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Check generator syntax
-        run: node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
+        run: node --check .agents/skills/agent-dev-board/scripts/generate-project-board.mjs
 
       - name: Run tests
         run: node --test tests/project-board.test.mjs
 
       - name: Verify reproducible demos
         run: |
-          node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs examples/project-board.json examples/project-board.html
-          node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs examples/project-board.en.json examples/project-board.en.html
+          node .agents/skills/agent-dev-board/scripts/generate-project-board.mjs examples/project-board.json examples/project-board.html
+          node .agents/skills/agent-dev-board/scripts/generate-project-board.mjs examples/project-board.en.json examples/project-board.en.html
           git diff --exit-code -- examples/project-board.html examples/project-board.en.html

@@ -272,7 +272,7 @@ function render(data) {
   </main>
   <script>
     (() => {
-      const storageKey = 'project-timeline-board:inspirations:' + window.location.pathname;
+      const storageKey = 'agent-dev-board:inspirations:' + window.location.pathname;
       const form = document.querySelector('.inspiration-form');
       const input = document.querySelector('#inspiration-input');
       const list = document.querySelector('#inspiration-list');

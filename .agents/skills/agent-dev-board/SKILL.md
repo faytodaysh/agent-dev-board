@@ -1,9 +1,9 @@
 ---
-name: project-timeline-board
+name: agent-dev-board
 description: 为所属本地项目从可信文档与代码结构建立或增量维护 JSON 单一数据源，并生成极简项目时间线 HTML；适用于该项目的阶段梳理和当前状态看板。
 ---
 
-# Project Timeline Board
+# agent-dev-board
 
 ## 触发场景
 

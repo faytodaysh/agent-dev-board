@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const testsDirectory = dirname(fileURLToPath(import.meta.url));
 const workspace = resolve(testsDirectory, '..');
-const generator = join(workspace, '.agents', 'skills', 'project-timeline-board', 'scripts', 'generate-project-board.mjs');
+const generator = join(workspace, '.agents', 'skills', 'agent-dev-board', 'scripts', 'generate-project-board.mjs');
 const trackedFixtureJson = join(testsDirectory, 'fixtures', 'project-board.json');
 
 function canonicalFixture() {
@@ -458,7 +458,7 @@ test('灵感输入 Demo 包含输入控件、Enter/按钮契约、pathname 隔�
     assert.match(result.html, /event\.preventDefault\(\)/);
     assert.match(result.html, /const value = input\.value\.trim\(\)/);
     assert.match(result.html, /if \(!value\) return/);
-    assert.match(result.html, /'project-timeline-board:inspirations:' \+ window\.location\.pathname/);
+    assert.match(result.html, /'agent-dev-board:inspirations:' \+ window\.location\.pathname/);
     assert.match(result.html, /window\.localStorage\.getItem\(storageKey\)/);
     assert.match(result.html, /window\.localStorage\.setItem\(storageKey, JSON\.stringify\(inspirations\)\)/);
     assert.match(result.html, /remove\.addEventListener\('click'/);

@@ -4,8 +4,8 @@
 .project-timeline/
 
 # Internal UI iteration history
-.agents/skills/project-timeline-board/versions/
-.agents/skills/project-timeline-board/scripts/manage-project-board-version.mjs
+.agents/skills/agent-dev-board/versions/
+.agents/skills/agent-dev-board/scripts/manage-project-board-version.mjs
 
 # Local visual QA and disposable cross-project outputs
 .codex/screenshots/

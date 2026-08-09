@@ -1,4 +1,4 @@
-# Project Timeline Board
+# agent-dev-board
 
 English | [中文](README.zh-CN.md)
 
@@ -14,7 +14,7 @@ The page is designed for quick scanning, with summaries, evidence, and dates ava
 
 ## Demo
 
-![Project Timeline Board Demo](assets/demo-en.jpg)
+![agent-dev-board Demo](assets/demo-en.jpg)
 
 - [Example JSON](examples/project-board.en.json)
 - [Example HTML](examples/project-board.en.html) — download and open it directly
@@ -42,13 +42,13 @@ Copy the Skill folder into the root of the target project:
 your-project/
 └── .agents/
     └── skills/
-        └── project-timeline-board/
+        └── agent-dev-board/
 ```
 
 The source folder in this repository is:
 
 ```text
-.agents/skills/project-timeline-board/
+.agents/skills/agent-dev-board/
 ```
 
 This is a project-scoped Skill. It derives the project root from its own location and can only read evidence or generate boards within that directory. It does not follow parent directories, sibling projects, or other Codex tasks.
@@ -58,13 +58,13 @@ This is a project-scoped Skill. It derives the project root from its own locatio
 Open the target project in Codex and ask:
 
 ```text
-Use Project Timeline Board to generate a project timeline from trusted documents and source structure in this project.
+Use $agent-dev-board to generate a project timeline from trusted documents and source structure in this project.
 ```
 
 You can also specify the output location:
 
 ```text
-Use Project Timeline Board to update the existing board. Write the JSON and HTML to .project-timeline/ and do not read anything outside this project.
+Use $agent-dev-board to update the existing board. Write the JSON and HTML to .project-timeline/ and do not read anything outside this project.
 ```
 
 The Skill will:
@@ -88,7 +88,7 @@ Notes are stored only in the current browser and isolated by board pathname. The
 When the JSON is ready, run:
 
 ```bash
-node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
+node .agents/skills/agent-dev-board/scripts/generate-project-board.mjs \
   .project-timeline/project-board.json \
   .project-timeline/project-board.html
 ```
@@ -118,7 +118,7 @@ Minimal JSON example:
 }
 ```
 
-See [schema.md](.agents/skills/project-timeline-board/references/schema.md) for the complete field and state contract.
+See [schema.md](.agents/skills/agent-dev-board/references/schema.md) for the complete field and state contract.
 
 ## Safety boundary
 
@@ -135,7 +135,7 @@ Explicit permission can expand the evidence read within the owning project, but 
 
 ```bash
 node --test tests/project-board.test.mjs
-node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
+node --check .agents/skills/agent-dev-board/scripts/generate-project-board.mjs
 ```
 
 The tests cover JSON validation, HTML escaping, language detection, deterministic generation, status rendering, and project-boundary enforcement.
@@ -143,7 +143,7 @@ The tests cover JSON validation, HTML escaping, language detection, deterministi
 ## Project structure
 
 ```text
-.agents/skills/project-timeline-board/
+.agents/skills/agent-dev-board/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── references/schema.md

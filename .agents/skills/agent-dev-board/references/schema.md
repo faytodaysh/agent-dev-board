@@ -1,4 +1,4 @@
-# Project Timeline Board schema
+# agent-dev-board schema
 
 ## 状态与角色
 
