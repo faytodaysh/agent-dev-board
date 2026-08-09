@@ -1,0 +1,157 @@
+# Project Timeline Board
+
+中文 | [English](README.en.md)
+
+一个项目级 Codex Skill：从项目内的可信文档、代码结构与测试证据维护 JSON 时间线，并生成极简、可展开的本地 HTML 看板。
+
+它用于快速回答三个问题：
+
+- 已经完成了什么？
+- 当前采用哪个版本、正在推进什么？
+- 开发过程中产生了哪些尚未承诺的新需求？
+
+页面适合快速扫读；摘要、证据与日期按需展开。界面支持中文和英文，并提供仅保存在浏览器 `localStorage` 中的临时灵感输入。
+
+## Demo
+
+![Project Timeline Board Demo](assets/demo.jpg)
+
+- [示例 JSON](examples/project-board.json)
+- [示例 HTML](examples/project-board.html)（下载后可直接打开）
+- [English Demo](examples/project-board.en.html)
+
+## 特点
+
+- JSON 是唯一数据源，HTML 可重复生成
+- 只记录有项目证据支持的里程碑
+- 区分历史、当前版本、当前目标与真实回滚
+- 自动识别中文或英文项目内容
+- 可以在看板中新增或删除需求灵感，作为临时笔记
+- 输入、输出和证据严格限制在所属项目目录内
+- 拒绝指向项目外部的符号链接
+- 不需要数据库、服务、登录或网络请求
+- 内置生成器测试
+
+## 安装
+
+需要 Codex 和 Node.js 18 或更高版本。
+
+把 Skill 文件夹复制到目标项目根目录：
+
+```text
+your-project/
+└── .agents/
+    └── skills/
+        └── project-timeline-board/
+```
+
+对应的源目录是：
+
+```text
+.agents/skills/project-timeline-board/
+```
+
+这是项目级 Skill。它从自身位置确定项目根目录，只能在该目录及其子目录中读取证据和生成看板，不会追踪父目录、兄弟项目或其他 Codex 任务。
+
+## 使用
+
+在 Codex 中打开目标项目，然后提出类似请求：
+
+```text
+使用 Project Timeline Board，根据当前项目的可信文档和代码结构生成项目时间线看板。
+```
+
+也可以明确指定输出位置：
+
+```text
+使用 Project Timeline Board 更新现有看板。JSON 和 HTML 输出到 .project-timeline/，不要读取项目外部内容。
+```
+
+Skill 会：
+
+1. 读取已有看板和项目内必要证据。
+2. 只保留能够确认的里程碑与状态。
+3. 写入 `project-board.json`。
+4. 使用自带生成器创建 `project-board.html`。
+5. 静态验证生成结果。
+
+它不是后台进程，也不会持续监听文件；需要在希望建立或更新看板时调用。
+
+## 临时记录需求灵感
+
+打开生成的 HTML 后，可以直接在“灵感”区域输入新想法，按 Enter 或点击添加按钮保存，也可以随时删除。
+
+这些内容只保存在当前浏览器中，并按看板页面隔离。它们不会写入 `project-board.json`，也不会自动成为已承诺的后续需求；适合在查看项目状态时快速记下一闪而过的想法。
+
+## 手动生成 HTML
+
+JSON 已准备好时，可以直接运行：
+
+```bash
+node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs \
+  .project-timeline/project-board.json \
+  .project-timeline/project-board.html
+```
+
+输入和输出都必须位于项目根目录内、使用不同路径，且输出目录需要预先存在。
+
+最小 JSON 示例：
+
+```json
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Example project",
+    "description": "Evidence-backed development timeline",
+    "language": "en"
+  },
+  "timeline": [
+    {
+      "id": "first-release",
+      "title": "Complete the first release",
+      "outcome": "completed",
+      "role": "current_version",
+      "evidence": "README.md"
+    }
+  ],
+  "laterRequirements": []
+}
+```
+
+完整字段与状态约束见 [schema.md](.agents/skills/project-timeline-board/references/schema.md)。
+
+## 安全边界
+
+默认情况下，Skill 不会：
+
+- 读取 `.env`、凭据、数据库、备份或生产数据
+- 使用其他项目、其他任务或全局看板作为证据
+- 运行网络、服务、部署、数据库或清理命令
+- 将浏览器中的临时灵感写回 JSON
+
+只有用户明确授权时才能扩大读取范围，但仍不能越过所属项目根目录。
+
+## 测试
+
+```bash
+node --test tests/project-board.test.mjs
+node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
+```
+
+测试覆盖 JSON 校验、HTML 转义、语言识别、确定性生成、状态展示和项目目录边界。
+
+## 项目结构
+
+```text
+.agents/skills/project-timeline-board/
+├── SKILL.md
+├── agents/openai.yaml
+├── references/schema.md
+└── scripts/
+tests/
+tools/
+```
+
+## License
+
+[MIT](LICENSE)

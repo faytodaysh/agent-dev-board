@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "示例产品时间线",
+    "description": "用可信证据呈现开发路径、当前状态与后续需求。",
+    "language": "zh-CN"
+  },
+  "timeline": [
+    {
+      "id": "define-scope",
+      "title": "确认产品范围",
+      "outcome": "completed",
+      "role": "history",
+      "summary": "明确首版目标、边界与验收方式。",
+      "evidence": "示例需求说明"
+    },
+    {
+      "id": "build-prototype",
+      "title": "完成可用原型",
+      "outcome": "completed",
+      "role": "history",
+      "summary": "核心流程已经可以独立演示。",
+      "evidence": "示例原型验收"
+    },
+    {
+      "id": "dense-layout",
+      "title": "尝试高密度信息布局",
+      "outcome": "rolled_back",
+      "role": "history",
+      "summary": "信息过于拥挤，恢复到更易扫读的结构。",
+      "evidence": "示例视觉复核",
+      "rolledBackTo": "build-prototype"
+    },
+    {
+      "id": "concise-layout",
+      "title": "采用简练时间线布局",
+      "outcome": "completed",
+      "role": "current_version",
+      "summary": "默认只展示结论，细节按需展开。",
+      "evidence": "示例用户确认",
+      "replaces": "dense-layout"
+    },
+    {
+      "id": "release-check",
+      "title": "完成发布前验收",
+      "outcome": "in_progress",
+      "role": "current_goal",
+      "summary": "正在检查文档、测试与公开发布结构。",
+      "evidence": "示例发布清单"
+    }
+  ],
+  "laterRequirements": [
+    {
+      "title": "增加静态图片导出",
+      "source": "release-check",
+      "status": "uncommitted"
+    },
+    {
+      "title": "扩展更多界面语言",
+      "source": "release-check",
+      "status": "uncommitted"
+    }
+  ]
+}

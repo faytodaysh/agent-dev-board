@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Example product timeline",
+    "description": "An evidence-backed view of the development path, current state, and later requirements.",
+    "language": "en"
+  },
+  "timeline": [
+    {
+      "id": "define-scope",
+      "title": "Define the product scope",
+      "outcome": "completed",
+      "role": "history",
+      "summary": "Set the first-release goals, boundaries, and acceptance criteria.",
+      "evidence": "Example requirements"
+    },
+    {
+      "id": "build-prototype",
+      "title": "Build a working prototype",
+      "outcome": "completed",
+      "role": "history",
+      "summary": "The core flow is ready for an independent demonstration.",
+      "evidence": "Example prototype review"
+    },
+    {
+      "id": "dense-layout",
+      "title": "Try a high-density layout",
+      "outcome": "rolled_back",
+      "role": "history",
+      "summary": "The page became crowded, so the easier-to-scan structure was restored.",
+      "evidence": "Example visual review",
+      "rolledBackTo": "build-prototype"
+    },
+    {
+      "id": "concise-layout",
+      "title": "Adopt the concise timeline",
+      "outcome": "completed",
+      "role": "current_version",
+      "summary": "Show conclusions by default and reveal details on demand.",
+      "evidence": "Example user acceptance",
+      "replaces": "dense-layout"
+    },
+    {
+      "id": "release-check",
+      "title": "Complete the release review",
+      "outcome": "in_progress",
+      "role": "current_goal",
+      "summary": "Documentation, tests, and the public repository structure are under review.",
+      "evidence": "Example release checklist"
+    }
+  ],
+  "laterRequirements": [
+    {
+      "title": "Add static image export",
+      "source": "release-check",
+      "status": "uncommitted"
+    },
+    {
+      "title": "Support more interface languages",
+      "source": "release-check",
+      "status": "uncommitted"
+    }
+  ]
+}

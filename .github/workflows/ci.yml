@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node.js ${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node-version: 18
+          - os: ubuntu-latest
+            node-version: 24
+          - os: macos-latest
+            node-version: 24
+          - os: windows-latest
+            node-version: 24
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: false
+
+      - name: Check generator syntax
+        run: node --check .agents/skills/project-timeline-board/scripts/generate-project-board.mjs
+
+      - name: Run tests
+        run: node --test tests/project-board.test.mjs
+
+      - name: Verify reproducible demos
+        run: |
+          node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs examples/project-board.json examples/project-board.html
+          node .agents/skills/project-timeline-board/scripts/generate-project-board.mjs examples/project-board.en.json examples/project-board.en.html
+          git diff --exit-code -- examples/project-board.html examples/project-board.en.html

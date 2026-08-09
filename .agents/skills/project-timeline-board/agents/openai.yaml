@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Timeline Board"
+  short_description: "从可信项目证据生成并维护极简时间线看板，清晰呈现当前版本与阶段状态"
+  default_prompt: "使用 $project-timeline-board 为当前项目生成一份基于可信证据的极简时间线看板。"

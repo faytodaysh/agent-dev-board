@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Example project timeline",
+    "description": "A neutral fixture covering the project timeline generator contract.",
+    "language": "en"
+  },
+  "timeline": [
+    {
+      "id": "completed-foundation",
+      "title": "Completed foundation",
+      "outcome": "completed",
+      "role": "history",
+      "summary": "A completed historical milestone.",
+      "evidence": "Public fixture evidence"
+    },
+    {
+      "id": "rolled-back-change",
+      "title": "Rolled back change",
+      "outcome": "rolled_back",
+      "role": "history",
+      "summary": "A change that was rolled back.",
+      "evidence": "Public fixture evidence",
+      "rolledBackTo": "completed-foundation"
+    },
+    {
+      "id": "current-version",
+      "title": "Current version",
+      "outcome": "completed",
+      "role": "current_version",
+      "summary": "The adopted current version.",
+      "evidence": "Public fixture evidence",
+      "replaces": "completed-foundation"
+    },
+    {
+      "id": "active-work",
+      "title": "Active work",
+      "outcome": "in_progress",
+      "role": "history",
+      "summary": "An active development milestone.",
+      "evidence": "Public fixture evidence"
+    },
+    {
+      "id": "next-goal",
+      "title": "Next goal",
+      "outcome": "pending_confirmation",
+      "role": "current_goal",
+      "summary": "The next goal awaiting confirmation.",
+      "evidence": "Public fixture evidence"
+    }
+  ],
+  "laterRequirements": [
+    {
+      "title": "Future requirement",
+      "source": "next-goal",
+      "status": "uncommitted"
+    }
+  ]
+}

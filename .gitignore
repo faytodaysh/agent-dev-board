@@ -1,0 +1,20 @@
+.DS_Store
+
+# Project-local generated boards
+.project-timeline/
+
+# Internal UI iteration history
+.agents/skills/project-timeline-board/versions/
+.agents/skills/project-timeline-board/scripts/manage-project-board-version.mjs
+
+# Local visual QA and disposable cross-project outputs
+.codex/screenshots/
+.codex/design-audits/
+.codex/cross-project-tests/
+.codex/skill-auto-run/
+.codex/project-board.html
+.codex/project-board.json
+.codex/project-board-local-skill.html
+
+# Disposable visual review notes
+design-qa.md

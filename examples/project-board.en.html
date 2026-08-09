@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example product timeline</title>
+  <style>
+    :root { color-scheme: light; --ink:#30343b; --muted:#8a9098; --line:#dfe2e5; --blue:#2f6ee5; --green:#43a66d; --red:#d85b5b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; overflow-x:hidden; }
+    .page { max-width:1120px; margin:0 auto; padding:86px 42px 92px; }
+    .identity { display:flex; align-items:baseline; gap:8px; }
+    h1 { margin:0 0 9px; font-size:21px; font-weight:560; letter-spacing:-.02em; color:#363a40; }
+    .summary { max-width:560px; margin:0 0 58px; color:var(--muted); font-size:11px; }
+    .layout { display:grid; grid-template-columns:minmax(0, 1fr) 224px; gap:72px; }
+    h2 { margin:0 0 20px; font-size:10px; font-weight:650; color:var(--muted); letter-spacing:.04em; }
+    .timeline { position:relative; padding-left:26px; }
+    .timeline::before { content:""; position:absolute; left:10px; top:11px; bottom:13px; width:1px; background:var(--line); }
+    .event { position:relative; padding:0 0 34px; }
+    .event:last-child { padding-bottom:0; }
+    .event-row { position:relative; display:flex; align-items:baseline; min-height:24px; cursor:pointer; list-style:none; }
+    .dot { position:absolute; left:-25px; top:2px; display:grid; place-items:center; width:19px; height:19px; border:1px solid #9aa0a7; border-radius:50%; background:#fff; color:#9aa0a7; font-size:11px; font-weight:650; line-height:1; }
+    .current .dot { border:2px solid var(--blue); background:var(--blue); color:#fff; }
+    .rollback .dot { border:2px solid var(--red); color:var(--red); font-size:12px; }
+    .rollback .status { color:var(--red); }
+    .goal .dot { border:2px solid var(--green); color:var(--green); }
+    .event-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:0; min-height:19px; }
+    .event-title { color:#454a51; font-size:12px; font-weight:560; }
+    .status { margin-left:8px; color:var(--muted); font-size:9px; }
+    details { color:#69717b; font-size:10px; }
+    details summary { display:block; margin:0; padding:0; color:#9aa0a7; list-style:none; }
+    details summary::-webkit-details-marker { display:none; }
+    details summary:focus-visible { outline:1px solid #68717b; outline-offset:3px; }
+    .disclosure-label { flex:none; margin-left:7px; color:#a4a9ae; font-size:9px; line-height:1; transition:color .12s ease; }
+    .disclosure-open { display:none; }
+    .event-row:hover .disclosure-label, details summary:focus-visible .disclosure-label { color:#68717b; }
+    details[open] .disclosure-closed { display:none; }
+    details[open] .disclosure-open { display:inline-block; }
+    .current .event-title { color:#315aab; font-weight:650; }
+    .current .status { color:var(--blue); }
+    .goal .event-title { color:#47795a; font-weight:650; }
+    .goal .status { color:var(--green); }
+    .event-copy { min-width:0; flex:1; }
+    .details-body { margin-top:6px; border-left:1px solid var(--line); padding-left:10px; overflow-wrap:anywhere; }
+    .details-body p { margin:3px 0; }
+    .details-body span { display:inline-block; width:34px; color:#9aa0a7; }
+    .side { border-left:1px solid var(--line); padding-left:24px; }
+    .side-section { margin-bottom:38px; }
+    .side dl { margin:0; }
+    .side dl div { display:block; margin:0 0 22px; }
+    .side dt { color:var(--muted); font-size:9px; }
+    .side dd { margin:5px 0 0; color:#596069; font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
+    .side p { display:flex; justify-content:space-between; gap:10px; margin:0 0 9px; color:#596069; font-size:11px; }
+    .side p span { color:var(--muted); font-size:9px; white-space:nowrap; }
+    .bullet-list { margin:0; padding-left:14px; color:#596069; font-size:11px; }
+    .bullet-list li { margin:0 0 8px; padding-left:1px; }
+    .inspiration-form { display:flex; gap:6px; margin-top:18px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0, 0, 0, 0); white-space:nowrap; border:0; }
+    .inspiration-input { min-width:0; flex:1; border:1px solid var(--line); border-radius:2px; padding:6px 7px; color:var(--ink); font:11px inherit; }
+    .inspiration-input:focus-visible, .inspiration-form button:focus-visible, .inspiration-delete:focus-visible { outline:1px solid var(--blue); outline-offset:2px; }
+    .inspiration-form button { border:1px solid #68717b; border-radius:2px; background:#fff; padding:5px 8px; color:#596069; cursor:pointer; font:10px inherit; }
+    .inspiration-list { margin:12px 0 0; padding:0; list-style:none; color:#596069; font-size:11px; }
+    .inspiration-list:empty { display:none; }
+    .inspiration-item { display:flex; align-items:baseline; gap:7px; margin:0 0 8px; }
+    .inspiration-item::before { content:"•"; color:var(--muted); }
+    .inspiration-text { min-width:0; flex:1; overflow-wrap:anywhere; }
+    .inspiration-delete { flex:none; border:0; background:transparent; padding:0; color:var(--muted); cursor:pointer; font:10px inherit; }
+    @media (max-width:760px) { .page { padding:54px 22px 62px; } .layout { display:block; } .side { margin-top:52px; padding:28px 0 0; border:0; border-top:1px solid var(--line); } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="identity"><h1>Example product timeline</h1></div>
+    <p class="summary">An evidence-backed view of the development path, current state, and later requirements. Main line: what to complete; later: ideas not yet committed.</p>
+    <div class="layout">
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Development path</h2>
+        <div class="timeline">
+          <article class="event done"><details><summary aria-label="Expand or collapse details"><span class="event-row"><span class="dot" aria-hidden="true"></span><span class="event-copy"><span class="event-head"><span class="event-title">Define the product scope</span><span class="disclosure-label disclosure-closed" aria-hidden="true">Expand</span><span class="disclosure-label disclosure-open" aria-hidden="true">Collapse</span><span class="status">Completed</span></span></span></span></summary><div class="details-body"><p><span>Change</span>Set the first-release goals, boundaries, and acceptance criteria.</p><p><span>Evidence</span>Example requirements</p></div></details></article>
+          <article class="event done"><details><summary aria-label="Expand or collapse details"><span class="event-row"><span class="dot" aria-hidden="true"></span><span class="event-copy"><span class="event-head"><span class="event-title">Build a working prototype</span><span class="disclosure-label disclosure-closed" aria-hidden="true">Expand</span><span class="disclosure-label disclosure-open" aria-hidden="true">Collapse</span><span class="status">Completed</span></span></span></span></summary><div class="details-body"><p><span>Change</span>The core flow is ready for an independent demonstration.</p><p><span>Evidence</span>Example prototype review</p></div></details></article>
+          <article class="event rollback"><details><summary aria-label="Expand or collapse details"><span class="event-row"><span class="dot" aria-hidden="true">↩</span><span class="event-copy"><span class="event-head"><span class="event-title">Try a high-density layout</span><span class="disclosure-label disclosure-closed" aria-hidden="true">Expand</span><span class="disclosure-label disclosure-open" aria-hidden="true">Collapse</span><span class="status">Rolled back</span></span></span></span></summary><div class="details-body"><p><span>Change</span>The page became crowded, so the easier-to-scan structure was restored.</p><p><span>Evidence</span>Example visual review</p><p><span>Rolled back to</span>build-prototype</p></div></details></article>
+          <article class="event current"><details><summary aria-label="Expand or collapse details"><span class="event-row"><span class="dot" aria-hidden="true"></span><span class="event-copy"><span class="event-head"><span class="event-title">Adopt the concise timeline</span><span class="disclosure-label disclosure-closed" aria-hidden="true">Expand</span><span class="disclosure-label disclosure-open" aria-hidden="true">Collapse</span><span class="status">Current version</span></span></span></span></summary><div class="details-body"><p><span>Change</span>Show conclusions by default and reveal details on demand.</p><p><span>Evidence</span>Example user acceptance</p><p><span>Replaces</span>dense-layout</p></div></details></article>
+          <article class="event goal"><details><summary aria-label="Expand or collapse details"><span class="event-row"><span class="dot" aria-hidden="true"></span><span class="event-copy"><span class="event-head"><span class="event-title">Complete the release review</span><span class="disclosure-label disclosure-closed" aria-hidden="true">Expand</span><span class="disclosure-label disclosure-open" aria-hidden="true">Collapse</span><span class="status">In progress</span></span></span></span></summary><div class="details-body"><p><span>Change</span>Documentation, tests, and the public repository structure are under review.</p><p><span>Evidence</span>Example release checklist</p></div></details></article>
+        </div>
+      </section>
+      <aside class="side">
+        <section class="side-section" aria-labelledby="state-heading"><h2 id="state-heading">Current status</h2><dl>
+          <div><dt>Current version</dt><dd>Adopt the concise timeline</dd></div>
+          <div><dt>Current phase</dt><dd>Complete the release review</dd></div>
+          <div><dt>Phase status</dt><dd>In progress</dd></div>
+        </dl></section>
+        <section class="side-section" aria-labelledby="later-heading"><h2 id="later-heading">Later requirements</h2><ul class="bullet-list"><li>Add static image export</li><li>Support more interface languages</li></ul><form class="inspiration-form" aria-label="Record an inspiration"><label class="sr-only" for="inspiration-input">Enter an inspiration</label><input id="inspiration-input" class="inspiration-input" type="text" autocomplete="off" placeholder="Write down an inspiration"><button type="submit">Add</button></form><ul id="inspiration-list" class="inspiration-list" aria-label="Local inspirations"></ul></section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const storageKey = 'project-timeline-board:inspirations:' + window.location.pathname;
+      const form = document.querySelector('.inspiration-form');
+      const input = document.querySelector('#inspiration-input');
+      const list = document.querySelector('#inspiration-list');
+      let inspirations = [];
+
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(storageKey) || '[]');
+        if (Array.isArray(saved)) inspirations = saved.filter((item) => typeof item === 'string');
+      } catch {
+        inspirations = [];
+      }
+
+      function persist() {
+        try { window.localStorage.setItem(storageKey, JSON.stringify(inspirations)); } catch {}
+      }
+
+      function renderInspirations() {
+        while (list.firstChild) list.removeChild(list.firstChild);
+        inspirations.forEach((value, index) => {
+          const item = document.createElement('li');
+          item.className = 'inspiration-item';
+          const text = document.createElement('span');
+          text.className = 'inspiration-text';
+          text.textContent = value;
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'inspiration-delete';
+          remove.textContent = 'Delete';
+          remove.addEventListener('click', () => {
+            inspirations.splice(index, 1);
+            persist();
+            renderInspirations();
+          });
+          item.append(text, remove);
+          list.append(item);
+        });
+      }
+
+      function addInspiration() {
+        const value = input.value.trim();
+        if (!value) return false;
+        inspirations.push(value);
+        persist();
+        renderInspirations();
+        input.value = '';
+        input.focus();
+        return true;
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        addInspiration();
+      });
+      input.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        addInspiration();
+      });
+      renderInspirations();
+    })();
+  </script>
+</body>
+</html>
