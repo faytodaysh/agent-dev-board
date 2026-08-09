@@ -2,7 +2,13 @@
 
 English | [中文](README.zh-CN.md)
 
-A project-scoped Codex Skill that maintains an evidence-backed JSON timeline from trusted project documents, source structure, and tests, then generates a minimal, expandable local HTML board.
+[![CI](https://github.com/faytodaysh/agent-dev-board/actions/workflows/ci.yml/badge.svg)](https://github.com/faytodaysh/agent-dev-board/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/faytodaysh/agent-dev-board)](https://github.com/faytodaysh/agent-dev-board/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/faytodaysh/agent-dev-board)](LICENSE)
+
+A local-first OpenAI Codex Skill that turns scattered project evidence into a clear, glanceable development timeline and current-status board.
+
+Know what is done, what is current, and what is next—without searching old Codex tasks or letting the Skill leave the project directory.
 
 It answers three questions at a glance:
 
@@ -14,7 +20,13 @@ The page is designed for quick scanning, with summaries, evidence, and dates ava
 
 ## Quick start
 
-Open the target project in Codex and ask:
+1. Open the target project in Codex and install the Skill:
+
+```text
+Install the agent-dev-board Skill from https://github.com/faytodaysh/agent-dev-board into this project's .agents/skills/ directory.
+```
+
+2. Generate the board:
 
 ```text
 Use $agent-dev-board to generate a project timeline board from trusted documents and source structure in this project.

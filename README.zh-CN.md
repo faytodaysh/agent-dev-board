@@ -2,7 +2,13 @@
 
 [English](README.md) | 中文
 
-一个项目级 Codex Skill：从项目内的可信文档、代码结构与测试证据维护 JSON 时间线，并生成极简、可展开的本地 HTML 看板。
+[![CI](https://github.com/faytodaysh/agent-dev-board/actions/workflows/ci.yml/badge.svg)](https://github.com/faytodaysh/agent-dev-board/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/faytodaysh/agent-dev-board)](https://github.com/faytodaysh/agent-dev-board/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/faytodaysh/agent-dev-board)](LICENSE)
+
+一个本地优先的 OpenAI Codex Skill：把分散在项目文档、代码结构与测试中的证据，整理成一眼可读的开发时间线与当前状态看板。
+
+无需翻找旧 Codex 任务，也不允许 Skill 跳出项目目录；已完成什么、当前采用什么、下一步是什么，一眼即可确认。
 
 它用于快速回答三个问题：
 
@@ -14,7 +20,13 @@
 
 ## 开启方式
 
-在 Codex 中打开目标项目，然后提出：
+1. 在 Codex 中打开目标项目并安装 Skill：
+
+```text
+将 https://github.com/faytodaysh/agent-dev-board 中的 agent-dev-board Skill 安装到当前项目的 .agents/skills/ 目录。
+```
+
+2. 生成看板：
 
 ```text
 使用 $agent-dev-board，根据当前项目的可信文档和代码结构生成项目时间线看板。
